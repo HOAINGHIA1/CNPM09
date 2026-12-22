@@ -1,68 +1,38 @@
-# CNPM09 – Odoo 19 ERP Lab
+# Tuần 1 — Cổng G0: chốt bài toán
 
-Bài tập nhóm môn Công nghệ phần mềm (UTH). Nhóm dựng Odoo 19 Community bằng Docker, chạy thử các quy trình ERP cơ bản (mua hàng, bán hàng, kho) và viết hai addon nhỏ:
+Mục tiêu tuần này không phải code xong, mà là biết rõ nhóm làm gì, làm được không và môi trường chạy được. Thầy chỉ duyệt khi có bằng chứng, nên mỗi người nộp sản phẩm bằng Pull Request.
 
-- `lab_equipment`: quản lý danh mục thiết bị CNTT.
-- `lab_sale_extension`: thêm trường mã dự án vào báo giá của Sales.
+## Giả định đang dùng
 
-## Thành viên
+Nhóm chưa chốt phân hệ, hai ứng viên đang xét là **Dashboard** và **AI (RAG cục bộ)**. Nếu thầy đã giao sẵn một phân hệ thì bỏ phần việc của ứng viên còn lại.
 
-- Nguyễn Thành Đạt
-- Trầm Hoài Nghĩa
-- Dương Gia Huy
-- Chiêm Quế Chi
-- Hà Vũ Khang
-- Phạm Ngọc Diểm
+## Phân công
 
-## Công nghệ
+| Người | Vai trò tuần 1 | File nhiệm vụ | Sản phẩm nộp |
+| --- | --- | --- | --- |
+| Trầm Hoài Nghĩa | Git, Jira, khung kiểm thử và bàn giao, hỏi thầy | [nghia.md](nghia.md) | Repo đã cập nhật, issue Jira, `docs/g0-chot-bai-toan.md`, `docs/khung-ma-tran-test.md`, `docs/bang-ban-giao.md` |
+| Nguyễn Thành Đạt | Khung add-on và phân quyền Odoo | [dat.md](dat.md) | `docs/thiet-ke-addon.md`, hai add-on rỗng |
+| Dương Gia Huy | Môi trường Odoo và chạy test | [huy.md](huy.md) | `docs/moi-truong.md` |
+| Chiêm Quế Chi | Phân tích phân hệ Dashboard | [chi.md](chi.md) | `docs/phan-tich-dashboard.md` |
+| Phạm Ngọc Diểm | Phân tích phân hệ AI | [diem.md](diem.md) | `docs/phan-tich-ai.md` |
+| Hà Vũ Khang | Chuẩn AI và hạ tầng huấn luyện | [khang.md](khang.md) | `docs/checklist-chuan-ai.md`, `docs/ha-tang-huan-luyen.md` |
 
-- Odoo 19.0 Community
-- PostgreSQL 15
-- Docker Desktop / Docker Compose
-- Python, XML, CSV cho addon
-- Git, GitHub, Jira
+Phân công theo vai để có người phụ trách rõ ràng. Ai muốn đổi thì báo trưởng nhóm trước.
 
-## Cấu trúc repo
+## Việc chung cho cả 6 người
 
-```text
-CNPM09/
-├── addons/                  # addon tự viết, Odoo đọc thư mục này
-├── config/
-│   └── odoo.conf.example
-├── docs/                    # tài liệu của nhóm
-├── .env.example
-├── .gitignore
-├── CONTRIBUTING.md
-├── compose.yaml
-└── README.md
-```
+1. Fork repo, clone bản fork về máy.
+2. Thêm một dòng cấu hình máy của mình vào `docs/cau-hinh-may.md` và mở Pull Request. Đây cũng là lần tập quy trình fork + PR đầu tiên.
+3. Đọc trước: `README_1.md` và `CUSTOMIZATION_GUIDE.md` của thầy. Trong repo các file này chưa có, hỏi trưởng nhóm để lấy bản.
 
-Các addon và tài liệu sẽ được thêm vào dần theo từng issue trên Jira.
+## Tiêu chí hoàn thành tuần 1
 
-## Chạy thử trên máy
+- Mọi người đã có PR đầu tiên được merge.
+- Ít nhất 3 máy chạy được Odoo bằng Docker.
+- Có bảng truy vết yêu cầu và bảng khảo sát dữ liệu cho cả hai ứng viên.
+- Trưởng nhóm đã hỏi thầy các câu ở [nghia.md](nghia.md) và ghi lại câu trả lời.
+- `docs/tien-do.md` đã cập nhật mục Buổi 1.
 
-Cần cài sẵn Docker Desktop.
+## Hạn
 
-1. Clone repo về máy.
-2. Tạo file `.env` từ file mẫu rồi đổi mật khẩu:
-   - macOS / Linux / WSL: `cp .env.example .env`
-   - Windows PowerShell: `Copy-Item .env.example .env`
-3. Tạo file cấu hình Odoo từ file mẫu, đổi `admin_passwd` (khác mật khẩu DB):
-   - macOS / Linux / WSL: `cp config/odoo.conf.example config/odoo.conf`
-   - Windows PowerShell: `Copy-Item config/odoo.conf.example config/odoo.conf`
-4. Chạy `docker compose up -d`.
-5. Mở http://localhost:8069 và tạo database theo hướng dẫn trên màn hình.
-6. Xem log nếu cần: `docker compose logs -f odoo`.
-
-Dừng lại bằng `docker compose down`. Đừng thêm `-v` vì sẽ xóa luôn dữ liệu.
-
-## Cách làm việc nhóm
-
-- Jira (project `SCRUM`) dùng để phân công việc cho từng thành viên.
-- Code quản lý trên GitHub: mỗi việc làm trên một branch riêng rồi tạo Pull Request vào `main`.
-- Quy ước đặt tên branch và commit xem trong [CONTRIBUTING.md](CONTRIBUTING.md).
-
-## Liên kết
-
-- GitHub: https://github.com/nguyenthanhdat10042007-eng/CNPM09
-- Jira: https://ut-team-pzszs0np.atlassian.net/jira/software/projects/SCRUM/boards/2/backlog
+Nộp PR trước buổi học tới ít nhất một ngày để trưởng nhóm kịp review và merge.
