@@ -1,38 +1,135 @@
-# Tuần 1 — Cổng G0: chốt bài toán
+# CNPM09 – Odoo 19 ERP Lab
 
-Mục tiêu tuần này không phải code xong, mà là biết rõ nhóm làm gì, làm được không và môi trường chạy được. Thầy chỉ duyệt khi có bằng chứng, nên mỗi người nộp sản phẩm bằng Pull Request.
+Bài tập nhóm môn Công nghệ phần mềm (UTH). Nhóm dựng Odoo 19 Community bằng Docker, viết add-on tùy chỉnh theo bộ tài liệu của thầy và tự huấn luyện 2 chức năng AI chạy nội bộ (không gọi API bên ngoài).
 
-## Giả định đang dùng
+- **Môn học:** Công nghệ phần mềm
+- **Nhóm:** CNPM09
+- **Phân hệ thực hiện:** chốt ở cổng G0 trong tuần 1 (hai ứng viên: Dashboard và AI), xem [PROGRESS.md](PROGRESS.md)
 
-Nhóm chưa chốt phân hệ, hai ứng viên đang xét là **Dashboard** và **AI (RAG cục bộ)**. Nếu thầy đã giao sẵn một phân hệ thì bỏ phần việc của ứng viên còn lại.
+---
 
-## Phân công
+## 1. Thành viên và phân công
 
-| Người | Vai trò tuần 1 | File nhiệm vụ | Sản phẩm nộp |
+| STT | Họ tên | GitHub | Mảng phụ trách tuần 1 |
 | --- | --- | --- | --- |
-| Trầm Hoài Nghĩa | Git, Jira, khung kiểm thử và bàn giao, hỏi thầy | [nghia.md](nghia.md) | Repo đã cập nhật, issue Jira, `docs/g0-chot-bai-toan.md`, `docs/khung-ma-tran-test.md`, `docs/bang-ban-giao.md` |
-| Nguyễn Thành Đạt | Khung add-on và phân quyền Odoo | [dat.md](dat.md) | `docs/thiet-ke-addon.md`, hai add-on rỗng |
-| Dương Gia Huy | Môi trường Odoo và chạy test | [huy.md](huy.md) | `docs/moi-truong.md` |
-| Chiêm Quế Chi | Phân tích phân hệ Dashboard | [chi.md](chi.md) | `docs/phan-tich-dashboard.md` |
-| Phạm Ngọc Diểm | Phân tích phân hệ AI | [diem.md](diem.md) | `docs/phan-tich-ai.md` |
-| Hà Vũ Khang | Chuẩn AI và hạ tầng huấn luyện | [khang.md](khang.md) | `docs/checklist-chuan-ai.md`, `docs/ha-tang-huan-luyen.md` |
+| 1 | Trầm Hoài Nghĩa | | Git, Jira, khung kiểm thử và bàn giao, làm việc với thầy |
+| 2 | Nguyễn Thành Đạt | | Khung add-on và phân quyền Odoo |
+| 3 | Dương Gia Huy | | Môi trường Odoo và chạy test |
+| 4 | Chiêm Quế Chi | | Phân tích phân hệ Dashboard |
+| 5 | Phạm Ngọc Diểm | | Phân tích phân hệ AI |
+| 6 | Hà Vũ Khang | | Chuẩn AI và hạ tầng huấn luyện |
 
-Phân công theo vai để có người phụ trách rõ ràng. Ai muốn đổi thì báo trưởng nhóm trước.
+Nhiệm vụ chi tiết từng người xem trong [docs/tuan-1](docs/tuan-1/README.md).
 
-## Việc chung cho cả 6 người
+---
 
-1. Fork repo, clone bản fork về máy.
-2. Thêm một dòng cấu hình máy của mình vào `docs/cau-hinh-may.md` và mở Pull Request. Đây cũng là lần tập quy trình fork + PR đầu tiên.
-3. Đọc trước: `README_1.md` và `CUSTOMIZATION_GUIDE.md` của thầy. Trong repo các file này chưa có, hỏi trưởng nhóm để lấy bản.
+## 2. Cấu trúc thư mục
 
-## Tiêu chí hoàn thành tuần 1
+```text
+CNPM09/
+├── .github/
+│   ├── workflows/ci.yml          # chạy pytest và kiểm tra add-on cho mỗi PR
+│   └── PULL_REQUEST_TEMPLATE.md  # mẫu PR của thầy
+├── config/
+│   └── odoo.conf.example         # mẫu cấu hình Odoo
+├── custom_addons/                # add-on của nhóm (tạo khi có add-on đầu tiên)
+├── docs/
+│   ├── tuan-1/                   # nhiệm vụ và issue Jira của tuần 1
+│   ├── cau-hinh-may.md           # cấu hình máy các thành viên
+│   ├── g0-chot-bai-toan.md       # hồ sơ cổng G0
+│   └── khai-bao-su-dung-ai.md    # nhật ký sử dụng công cụ AI
+├── ml/
+│   ├── mlcommon/
+│   │   ├── manifest.py           # tạo manifest dataset kèm checksum
+│   │   ├── metrics.py            # chỉ số đánh giá và khoảng tin cậy bootstrap
+│   │   └── splits.py             # chia train/val/test, rolling-origin, kiểm tra rò rỉ
+│   └── requirements.txt
+├── scripts/
+│   ├── check_addons.py           # kiểm tra manifest, Python, XML của add-on
+│   └── egress_check.py           # thử kết nối ra Internet để lưu bằng chứng chạy offline
+├── tests/ml/                     # test cho mlcommon và script kiểm tra add-on
+├── .env.example
+├── .gitignore
+├── CONTRIBUTING.md
+├── PROGRESS.md                   # tiến độ 8 tuần
+├── compose.yaml
+├── pytest.ini
+└── README.md
+```
 
-- Mọi người đã có PR đầu tiên được merge.
-- Ít nhất 3 máy chạy được Odoo bằng Docker.
-- Có bảng truy vết yêu cầu và bảng khảo sát dữ liệu cho cả hai ứng viên.
-- Trưởng nhóm đã hỏi thầy các câu ở [nghia.md](nghia.md) và ghi lại câu trả lời.
-- `docs/tien-do.md` đã cập nhật mục Buổi 1.
+---
 
-## Hạn
+## 3. Cài đặt và hướng dẫn chạy
 
-Nộp PR trước buổi học tới ít nhất một ngày để trưởng nhóm kịp review và merge.
+### Chạy Odoo (cần Docker Desktop)
+
+1. Fork repo về tài khoản của mình rồi clone bản fork.
+2. Tạo file `.env` từ file mẫu rồi đổi mật khẩu:
+   - macOS / Linux / WSL: `cp .env.example .env`
+   - Windows PowerShell: `Copy-Item .env.example .env`
+3. Tạo file cấu hình Odoo từ file mẫu, đổi `admin_passwd` (khác mật khẩu DB):
+   - macOS / Linux / WSL: `cp config/odoo.conf.example config/odoo.conf`
+   - Windows PowerShell: `Copy-Item config/odoo.conf.example config/odoo.conf`
+4. Chạy `docker compose up -d`.
+5. Mở http://localhost:8069 và tạo database theo hướng dẫn trên màn hình.
+6. Xem log nếu cần: `docker compose logs -f odoo`.
+
+Dừng lại bằng `docker compose down`. Đừng thêm `-v` vì sẽ xóa luôn dữ liệu.
+
+### Chạy kiểm tra và công cụ (cần Python 3.12)
+
+Chạy từ thư mục gốc của repo:
+
+```bash
+pip install -r ml/requirements.txt
+pytest
+python scripts/check_addons.py
+python ml/mlcommon/manifest.py data/raw --name ten-dataset --source nguon --license giay-phep --collected-on 2026-12-22 --out ml/manifests/ten-dataset.json
+python scripts/egress_check.py --out egress_report.json
+```
+
+- `pytest` chạy bộ test của `mlcommon` và của script kiểm tra add-on.
+- `check_addons.py` kiểm tra mọi add-on trong `custom_addons/` (manifest, version 19.0, file khai báo có tồn tại, cú pháp Python, XML hợp lệ).
+- `manifest.py` ghi checksum và số dòng của dataset vào file JSON. Dữ liệu thô nằm trong `data/` và không được đưa lên Git, chỉ commit file manifest.
+- `egress_check.py` trả mã thoát 0 khi mọi kết nối ra ngoài đều bị chặn. Đây chỉ là một bằng chứng, việc chặn thật phải làm ở mức mạng Docker.
+
+CI trên GitHub tự chạy `pytest` và `check_addons.py` cho mỗi Pull Request vào `main`.
+
+---
+
+## 4. Quy trình làm việc nhóm
+
+- Jira (project `SCRUM`) dùng để phân công việc cho từng thành viên.
+- Theo yêu cầu của thầy, chỉ trưởng nhóm được push, merge và tạo tag trên repo gốc. Các thành viên làm trên bản fork rồi gửi Pull Request.
+- Quy ước chi tiết xem trong [CONTRIBUTING.md](CONTRIBUTING.md).
+
+---
+
+## 5. Kế hoạch 8 tuần
+
+| Tuần | Cổng | Nội dung |
+| --- | --- | --- |
+| 1 | G0 | Chốt phân hệ và phạm vi, dựng Odoo, khảo sát dữ liệu |
+| 2 | G0 → G1 | Thầy duyệt G0, thu thập dữ liệu, add-on khung |
+| 3 | G1 | Chia dữ liệu, kiểm tra rò rỉ, khóa protocol thực nghiệm |
+| 4 | G2 | Baseline, luồng nghiệp vụ 4 và 5 |
+| 5 | G2 | Huấn luyện model, ablation |
+| 6 | G2 → G3 | Metric, phân tích lỗi, bắt đầu tích hợp |
+| 7 | G3 | 30 ca tích hợp mỗi chức năng |
+| 8 | G4 | Demo end-to-end, tái lập, bằng chứng chạy offline |
+
+Chi tiết từng đầu việc xem tại [PROGRESS.md](PROGRESS.md).
+
+---
+
+## 6. Nguồn tham khảo và khai báo sử dụng AI
+
+### Nguồn tham khảo
+
+1. Bộ tài liệu Odoo của thầy: `README.md`, `REQUIREMENTS.md`, `CUSTOMIZATION_GUIDE.md`, `AI_REQUIREMENTS_STANDARD.md`, `REFERENCE_SOURCES.md`, `IMPLEMENTATION_AUDIT.md`, `PULL_REQUEST_TEMPLATE.md` và 4 file của từng phân hệ.
+2. Odoo 19.0 Documentation. https://www.odoo.com/documentation/19.0/
+3. Odoo ERP 19 Community, hướng dẫn triển khai Docker và phát triển module (tài liệu thầy cung cấp).
+
+### Khai báo sử dụng AI
+
+Nhóm có dùng công cụ AI để hỗ trợ. Nhật ký từng lần dùng xem tại [docs/khai-bao-su-dung-ai.md](docs/khai-bao-su-dung-ai.md). Đoạn tóm tắt cuối kỳ sẽ được viết lại vào mục này khi nộp bài.
