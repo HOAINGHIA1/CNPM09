@@ -20,4 +20,6 @@ Jira (project `SCRUM`) dùng để phân công việc. Code và tài liệu qu�
 - Không sửa core của Odoo và không dùng `sudo()` để né lỗi quyền.
 - Add-on đặt trong `custom_addons/erp_<ten_phan_he>_student`.
 - Sửa code thì cập nhật luôn tài liệu và test liên quan.
-- Mỗi tuần ghi tiến độ vào `docs/tien-do.md` trước buổi học.
+- Mỗi tuần cập nhật `PROGRESS.md` trước buổi học.
+- Chạy `pytest` và `python scripts/check_addons.py` trước khi tạo Pull Request, CI cũng chạy hai lệnh này.
+- Có dùng công cụ AI thì ghi vào `docs/khai-bao-su-dung-ai.md`.
