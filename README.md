@@ -14,8 +14,8 @@ Bài tập nhóm môn Công nghệ phần mềm (UTH). Nhóm dựng Odoo 19 Comm
 | --- | --- | --- | --- |
 | 1 | Trầm Hoài Nghĩa | | Git, Jira, khung kiểm thử và bàn giao, làm việc với thầy |
 | 2 | Nguyễn Thành Đạt | | Khung add-on và phân quyền Odoo |
-| 3 | Dương Gia Huy | | Môi trường Odoo và chạy test |
-| 4 | Chiêm Quế Chi | | Phân tích phân hệ Dashboard |
+| 3 | Dương Gia Huy | | Phân tích phân hệ Dashboard |
+| 4 | Chiêm Quế Chi | | Môi trường Odoo và chạy thử  |
 | 5 | Phạm Ngọc Diểm | | Phân tích phân hệ AI |
 | 6 | Hà Vũ Khang | | Chuẩn AI và hạ tầng huấn luyện |
 
