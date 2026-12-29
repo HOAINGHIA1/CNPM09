@@ -123,3 +123,46 @@ Giai đoạn 1 đã thiết lập được môi trường Odoo phục vụ phát
 Các thông tin Model và External ID thu thập được là cơ sở cho việc phát triển và kế thừa giao diện trong các giai đoạn tiếp theo.
 
 Trạng thái chung: In Progress.
+---
+
+## Phụ lục: Hình ảnh minh chứng
+
+### 1. Môi trường Docker
+
+![Docker Containers](images/huy/docker-containers.png)
+
+### 2. Cài đặt module Purchase và Inventory
+
+![Purchase và Inventory](images/huy/purchase-inventory-installed.png)
+
+### 3. RFQ Form
+
+![RFQ Form](images/huy/xml-id-rfq-form.png)
+
+### 4. RFQ List
+
+![RFQ List](images/huy/xml-id-rfq-list.png)
+
+### 5. Purchase Order Form
+
+![Purchase Order Form](images/huy/xml-id-purchase-order-form.png.png)
+
+### 6. Purchase Order List
+
+![Purchase Order List](images/huy/xml-id-purchase-order-list.png.webp)
+
+### 7. Receipt Form
+
+![Receipt Form](images/huy/xml-id-receipt-form.png)
+
+### 8. Receipt List
+
+![Receipt List](images/huy/xml-id-receipt-list.png)
+
+### 9. Vendor Bill Form
+
+![Vendor Bill Form](images/huy/xml-id-vendor-bill-form.png)
+
+### 10. Vendor Bill List
+
+![Vendor Bill List](images/huy/xml-id-vendor-bill-list.png)
